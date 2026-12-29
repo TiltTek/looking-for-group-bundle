@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=2131bc5202c84cd05ec7e6c83b5c45f54fb05de066380d4d3f2c5c5439258b20 -->
+<!-- phil-dev source-sha256=a761411084a8cc43de19c85fd941b8f2ecbe2b8c447ebdb81a52c9075a4b2427 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,17 @@
 Tous les changements notables de `tilttek/looking-for-group-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2026-12-29
+
+**À la mise à niveau** : sur MySQL et MariaDB, exécutez la migration que le prochain `doctrine:migrations:diff` écrit,
+qui amène `template` à `utf8mb4_bin` et garde chaque ligne. Voir [Mise à niveau depuis la
+0.1](doc/fr/configuration.md#mise-à-niveau-depuis-la-01). Sur PostgreSQL, il n'y a rien à exécuter.
+
+### Sécurité
+
+- Sur MySQL et MariaDB, le `template` d'une annonce prend la collation `utf8mb4_bin` des autres clés : deux gabarits
+  dont les clés diffèrent par la casse sont deux dans la base comme ils le sont en PHP.
 
 ## 0.1.0-alpha - 2026-12-26
 
